@@ -26,14 +26,15 @@ import numpy as np
 import pandas as pd
 from matplotlib import pyplot as plt
 
+
 #---------------------Path to the extended pickle output
 path = "..\\cascade_results\\"
-name_simu = 'Vjosa_test'
-name_simu_ext = 'Vjosa_test_ext'
+name_simu = 'Piave'
+name_simu_ext = 'Piave_ext'
 
 #---------------------Path to the input river network (.shp) or (.csv)
-path_river_network = "..\\inputs\\input_trial\\" #Path to the shp
-name_river_network = "River_Network.shp"
+path_river_network = "..\\..\\11-Piave_case\\inputs\\01-initial\\shp_network\\" #Path to the shp
+name_river_network = "DCASCADE_Piave_tratti.shp"
 
 #---------------------Folder to store the plots
 figure_folder = path+'figures_all_reaches_sum\\'          # where you will store the figure
@@ -69,6 +70,15 @@ def rename_names(output_name):
     return new_name
 
 
+# Load network for reference 
+ReachData = gpd.GeoDataFrame.from_file(path_river_network + name_river_network) #read shapefine from shp format
+ReachData = ReachData.sort_values(by = 'FromN', ignore_index = True)
+# ReachData_Piave = ReachData[ReachData['River'] == 'Po'] # select Po
+Piave_idx = ReachData['FromN'].values
+Piave_idx = Piave_idx.astype(int)
+Piave_names=ReachData['Reach'].str[:4]
+
+
 
 ##### Make a stacked plot of the sum, x axis is the reach index
 
@@ -84,7 +94,7 @@ dmi = 2**(-psi).reshape(-1,1)
 dmi = np.squeeze(dmi)
 
 # Choose the colormap (viridis in this case)
-cmap = cm.viridis
+cmap = cm.tab20
 
 #create figure and graph axes
 fig = plt.figure()
@@ -103,10 +113,14 @@ ax.stackplot(reach_FromN, my_sum.T, linewidth = 2.5, labels = labels, colors = c
 
 ax.legend(fontsize = 9)#, bbox_to_anchor=(1, 1))
 
-ax.set_xlabel('Reach index (FromN)', fontsize = 18)
+ax.set_xlabel('Reach index', fontsize = 18)
 ax.set_ylabel(output_name, fontsize = 16)
 ax.tick_params(axis='y', which='major', labelsize=15)
 ax.tick_params(axis='x', which='major', labelsize=12)
+
+# Update the x-tick labels with the Piave names
+ax.set_xticks(Piave_idx)
+ax.set_xticklabels(Piave_names, fontsize=15, rotation = 45) 
 
 
 fig.set_tight_layout(True)
