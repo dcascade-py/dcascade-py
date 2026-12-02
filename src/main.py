@@ -12,13 +12,14 @@ This script was adapted from the Matlab version by Marco Tangi
 
 
 import itertools
+import numpy as np
 
 from dcascade import DCASCADE
 from sedimentary_system import SedimentarySystem
 
 """ MAIN FUNCTION SECTION """
 
-def DCASCADE_main(reach_data, network, Q, psi, timescale, ts_length, al_depth,
+def DCASCADE_main(reach_data, network, Q, psi, timescale, ts_length,
                   indx_tr_cap, indx_tr_partition, Qbi_dep_in,
                   save_dep_layer = 'never',
                   eros_max = None,
@@ -42,7 +43,9 @@ def DCASCADE_main(reach_data, network, Q, psi, timescale, ts_length, al_depth,
 
 
     if eros_max is None:
-        eros_max = al_depth
+        reach_data.eros_max = reach_data.al_depth
+    else:
+        reach_data.eros_max = np.repeat(eros_max, reach_data.n_reaches)
 
     """
     Main function of the D-CASCADE software.
@@ -93,8 +96,8 @@ def DCASCADE_main(reach_data, network, Q, psi, timescale, ts_length, al_depth,
     sedimentary_system.initialize_storing_matrices()
     sedimentary_system.set_sediment_initial_deposit(Qbi_dep_in)
     sedimentary_system.set_external_input(external_inputs, force_pass_external_inputs, roundpar)
-    sedimentary_system.set_erosion_maximum(eros_max, roundpar)
-    sedimentary_system.set_active_layer(al_depth, al_depth_method)
+    sedimentary_system.set_erosion_maximum(roundpar)
+    sedimentary_system.set_active_layer(al_depth_method)
     sedimentary_system.set_dams(dam_trap_efficiency)
 
 

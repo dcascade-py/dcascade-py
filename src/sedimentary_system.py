@@ -345,7 +345,7 @@ class SedimentarySystem:
         self.Qbi_dep[0] = copy.deepcopy(self.Qbi_dep_0)  # store init condition of dep layer
 
 
-    def set_erosion_maximum(self, eros_max_depth_, roundpar):
+    def set_erosion_maximum(self, roundpar):
         """
         Set maximum volume in cubic meters that can be eroded for each reach, for each time step.
         @note By default the active layer (see below) and the erosion maximum are the same
@@ -356,29 +356,33 @@ class SedimentarySystem:
         # Set maximum volume in meters that can be eroded for each reach, for each time step.
         self.eros_max_vol = self.create_2d_zero_array()
         self.eros_max_depth = self.create_2d_zero_array()
-
-        if eros_max_depth_ == '2D90':
-            # We take the input D90, or if not provided, the D84:
-            if self.reach_data.D90 is not None:
-                reference_d = self.reach_data.D90
+        
+        for n in range(self.reach_data.n_reaches):
+            eros_max_depth_ = self.reach_data.eros_max[n]
+            if eros_max_depth_ == '2D90':
+                # We take the input D90, or if not provided, the D84:
+                if self.reach_data.D90 is not None:
+                    reference_d = self.reach_data.D90[n]
+                else:
+                    reference_d = self.reach_data.D84[n]
+                # Multiply by two, + apply a minimum threshold
+                eros_max_t = np.maximum(2 * reference_d, 0.01)
+            elif isinstance(eros_max_depth_, (int, float)):
+                # Apply the input eros depth
+                eros_max_t = eros_max_depth_ 
             else:
-                reference_d = self.reach_data.D84
-            # Multiply by two, + apply a minimum threshold
-            eros_max_t = np.maximum(2 * reference_d, 0.01)
-        elif isinstance(eros_max_depth_, (int, float)):
-            # Apply the input eros depth
-            eros_max_t = eros_max_depth_ * np.ones(self.n_reaches)
-        else:
-            raise ValueError('As options for the eros max depth, you can choose "2D90" or a fixed number')
+                raise ValueError('As options for the eros max depth, you can choose "2D90" or a fixed number')
 
-        # Compute the erodible volumes (all reaches)
-        eros_vol_t = eros_max_t * self.reach_data.wac * self.reach_data.length
-        # Store it for all time steps:
-        self.eros_max_vol = np.tile(eros_vol_t, (self.timescale, 1))
-        self.eros_max_depth = np.tile(eros_max_t, (self.timescale, 1))
+            # Compute the erodible volumes (all reaches)
+            eros_vol_t = eros_max_t * self.reach_data.wac[n] * self.reach_data.length[n]
+            
+            # Store it for all time steps:
+            self.eros_max_vol[:, n] = eros_vol_t
+            self.eros_max_depth[:, n] = eros_max_t
+            
 
 
-    def set_active_layer(self, al_depth_, al_depth_method):
+    def set_active_layer(self, al_depth_method):
         """
         Set active layer volume in cubic meters.
         It is the layer used for computing the GSD for the transport capacity calculation.
@@ -398,25 +402,28 @@ class SedimentarySystem:
         self.al_vol = self.create_2d_zero_array()
         self.al_depth = self.create_2d_zero_array()
 
-        if al_depth_ == '2D90':
-            # We take the input D90, or if not provided, the D84:
-            if self.reach_data.D90 is not None:
-                reference_d = self.reach_data.D90
+        for n in range(self.reach_data.n_reaches):
+            al_depth_ = self.reach_data.al_depth[n]
+            if al_depth_ == '2D90':
+                # We take the input D90, or if not provided, the D84:
+                if self.reach_data.D90 is not None:
+                    reference_d = self.reach_data.D90[n]
+                else:
+                    reference_d = self.reach_data.D84[n]
+                # Multiply by two, + apply a minimum threshold
+                al_depth_t = np.maximum(2 * reference_d, 0.01)
+            elif isinstance(al_depth_, (int, float)):
+                # Apply the input AL depth
+                al_depth_t = al_depth_
             else:
-                reference_d = self.reach_data.D84
-            # Multiply by two, + apply a minimum threshold
-            al_depth_t = np.maximum(2 * reference_d, 0.01)
-        elif isinstance(al_depth_, (int, float)):
-            # Apply the input AL depth
-            al_depth_t = al_depth_ * np.ones(self.n_reaches)
-        else:
-            raise ValueError('As options for the AL depth, you can choose "2D90" or a fixed number')
+                raise ValueError('As options for the AL depth, you can choose "2D90" or a fixed number')
 
-        # Compute the AL volumes (all reaches)
-        al_vol_t = al_depth_t * self.reach_data.wac * self.reach_data.length
-        # Store it for all time steps:
-        self.al_vol = np.tile(al_vol_t, (self.timescale, 1))
-        self.al_depth = np.tile(al_depth_t, (self.timescale, 1))
+            # Compute the AL volumes of given reach
+            al_vol_t = al_depth_t * self.reach_data.wac[n] * self.reach_data.length[n]
+            
+            # Store it for all time steps:
+            self.al_vol[:, n] = al_vol_t
+            self.al_depth[:, n] = al_depth_t
 
         # Set option for calculating the al depth (from top of the possible passing through cascades or from their bottom)
         self.al_depth_method = al_depth_method
