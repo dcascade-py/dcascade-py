@@ -52,6 +52,7 @@ class ReachData:
         self.direct_ad = geodataframe['directAd'].values if 'directAd' in geodataframe.columns else None
         self.strO = geodataframe['StrO'].values if 'StrO' in geodataframe.columns else None
         self.deposit = geodataframe['deposit'].values if 'deposit' in geodataframe.columns else None
+        self.al_depth = geodataframe['al_depth'].values if 'al_depth' in geodataframe.columns else None
         self.geometry = geodataframe['geometry'].values if 'geometry' in geodataframe.columns else None
 
 
