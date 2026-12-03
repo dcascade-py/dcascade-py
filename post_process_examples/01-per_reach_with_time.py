@@ -40,7 +40,7 @@ if not os.path.exists(figure_folder):
     os.makedirs(figure_folder)
 
 #--------------------Output name you want to plot
-output_name = 'Fraction taken from AL'   # Output available in pickle file
+output_name = 'Sediment budget [m^3]'   # Output available in pickle file
 #'D50 active layer [m]', 'D50 volume out [m]', 'Sediment budget [m^3]', 'Transport capacity [m^3]', 'Volume in [m^3]', 'Volume out [m^3]'
 
 

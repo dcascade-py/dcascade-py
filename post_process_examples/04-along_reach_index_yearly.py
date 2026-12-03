@@ -42,7 +42,7 @@ if not os.path.exists(figure_folder):
     os.makedirs(figure_folder)
 
 #--------------------Output name you want to plot
-output_name = 'Sediment budget [m^3]'  # Output available in pickle file
+output_name = 'Volume out [m^3]'  # Output available in pickle file
 #'D50 active layer [m]', 'D50 volume out [m]', 'Sediment budget [m^3]', 'Transport capacity [m^3]', 'Volume in [m^3]', 'Volume out [m^3]'
 
 #--------------------First year simulated (for legend)
@@ -161,6 +161,8 @@ ax.tick_params(axis='x', which='major', labelsize=12)
 ax.set_xticks(Piave_idx)
 ax.set_xticklabels(Piave_names, fontsize=15, rotation = 45) 
 
+# ax.set_ylim(-50000, 50000)
+
 
 fig.set_tight_layout(True)
 fig.set_size_inches(2000./fig.dpi, 700./fig.dpi)
@@ -197,6 +199,8 @@ ax.tick_params(axis='x', which='major', labelsize=12)
 # Update the x-tick labels with the Piave names
 ax.set_xticks(Piave_idx)
 ax.set_xticklabels(Piave_names, fontsize=15, rotation = 45) 
+
+
 
 fig.set_tight_layout(True)
 fig.set_size_inches(2000./fig.dpi, 700./fig.dpi)
