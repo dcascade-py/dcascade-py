@@ -75,7 +75,7 @@ class DCASCADE:
 
         # start waiting bar
         for t in tqdm(range(self.timescale)):
-
+                
             # Channel width calculation
             SedimSys.width = choose_width_variation(self.reach_data, SedimSys, Q, t, self.indx_width_calc)
 

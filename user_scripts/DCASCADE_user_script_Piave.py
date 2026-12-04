@@ -51,7 +51,7 @@ from widget import read_user_input
 #--------------------1) Pathes
 
 #---River shape files
-path_river_network = Path('../../11-Piave_case/inputs/01-initial/shp_network')
+path_river_network = Path('../../11-Piave_case/inputs/01-initial_wat_slope_wac80/shp_network')
 # Reach data file (shp, but can also be a csv)
 name_river_network = 'DCASCADE_Piave_tratti.shp'
 filename_river_network = path_river_network / name_river_network
@@ -72,8 +72,8 @@ name_output = 'Piave'
 #---Sediment classes definition
 # defines the sediment sizes considered in the simulation
 #(must be compatible with D16, D50, D84 defined for the reach - i.e. max sed class cannot be lower than D16)
-sed_range = [-12, -1]         # range of sediment sizes - in Krumbein phi (φ) scale (classes from coarse to fine – e.g., -9.5, -8.5, -7.5 … 5.5, 6.5).
-n_classes = 12              # number of classes
+sed_range = [-12, -1]           # range of sediment sizes - in Krumbein phi (φ) scale (classes from coarse to fine – e.g., -9.5, -8.5, -7.5 … 5.5, 6.5).
+n_classes = 12                  # number of classes
 
 #---Timescale
 timescale = 3652 #3652           # days
