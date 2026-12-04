@@ -62,10 +62,10 @@ class SedimentarySystem:
         self.phi = phi                          # sediment porosity
         self.minvel = minvel
         self.outlet = int(network['outlet'])    # outlet reach ID identification
-        
+
         self.t_track = t_track
         self.n_metadata = (2 if t_track == True else 1) #DD: for now only t_track activate the second metadata
-        
+
 
         # Storing matrices (and related options)
         self.Qbi_dep = None
@@ -297,9 +297,9 @@ class SedimentarySystem:
         self.Qbi_mob = self.create_4d_zero_array() # Volume leaving the reach (gives also original provenance)
         self.Qbi_mob_from_r = self.create_4d_zero_array() # Volume mobilised from reach (gives also original provenance)
         self.Qbi_tr = self.create_4d_zero_array() # Volume entering the reach (gives also original provenance)
-        
+
         # Matrice for storing erosion times
-        if self.t_track == True: 
+        if self.t_track == True:
             self.Qbi_tr_eros_times = np.full((self.timescale, self.n_reaches, self.n_reaches + 1), np.nan)
 
         # Direct connectivity matrice (an extra reach column is added to consider sediment leaving the system)
@@ -356,7 +356,7 @@ class SedimentarySystem:
         # Set maximum volume in meters that can be eroded for each reach, for each time step.
         self.eros_max_vol = self.create_2d_zero_array()
         self.eros_max_depth = self.create_2d_zero_array()
-        
+
         for n in range(self.reach_data.n_reaches):
             eros_max_depth_ = self.reach_data.eros_max[n]
             if eros_max_depth_ == '2D90':
@@ -369,17 +369,17 @@ class SedimentarySystem:
                 eros_max_t = np.maximum(2 * reference_d, 0.01)
             elif isinstance(eros_max_depth_, (int, float, np.integer, np.floating)):
                 # Apply the input eros depth
-                eros_max_t = eros_max_depth_ 
+                eros_max_t = eros_max_depth_
             else:
                 raise ValueError('As options for the eros max depth, you can choose "2D90" or a fixed number')
 
             # Compute the erodible volumes (all reaches)
             eros_vol_t = eros_max_t * self.reach_data.wac[n] * self.reach_data.length[n]
-            
+
             # Store it for all time steps:
             self.eros_max_vol[:, n] = eros_vol_t
             self.eros_max_depth[:, n] = eros_max_t
-            
+
 
 
     def set_active_layer(self, al_depth_method):
@@ -420,7 +420,7 @@ class SedimentarySystem:
 
             # Compute the AL volumes of given reach
             al_vol_t = al_depth_t * self.reach_data.wac[n] * self.reach_data.length[n]
-            
+
             # Store it for all time steps:
             self.al_vol[:, n] = al_vol_t
             self.al_depth[:, n] = al_depth_t
@@ -1171,7 +1171,7 @@ class SedimentarySystem:
                     (x n_classes)
         roundpar  : number of decimals to round the volumes
         '''
-        
+
         #TODO : DD, now in this new version, there is never volume incoming in this function -> to be adapted
 
         # Identify classes for which the incoming volume in the active layer
@@ -1268,13 +1268,13 @@ class SedimentarySystem:
             V_mob = np.vstack((V_dep2act_new, V_inc2act_new))
         else:
             V_mob = V_dep2act_new
-            
+
         if np.sum(self.sediments(V_mob)) != 0: # NB: after rounding it is possible that Vmob is in fact empty
             # remove possible empty lines
             V_mob = V_mob[np.sum(self.sediments(V_mob), axis = 1) != 0]
         # and merge same provenance
         V_mob = self.matrix_compact(V_mob)
-            
+
         # Round:
         if ~np.isnan(roundpar):
             self.sediments(V_mob)[:] = np.around(self.sediments(V_mob), decimals = roundpar)

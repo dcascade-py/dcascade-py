@@ -38,7 +38,7 @@ class DCASCADE:
         self.n_reaches = sedim_sys.n_reaches
         self.n_classes = sedim_sys.n_classes
         self.n_metadata = sedim_sys.n_metadata
-        self.t_track = sedim_sys.t_track 
+        self.t_track = sedim_sys.t_track
 
         # Simulation attributes
         self.timescale = sedim_sys.timescale   # time step number
@@ -122,7 +122,7 @@ class DCASCADE:
 
                 # If specified, store also the erosion times of these cascades entering the reach
                 # (can be a decimal number since we average the time of same provenance)
-                if self.t_track == True: 
+                if self.t_track == True:
                     if Qbi_pass[n] != []:
                         concat_volume = np.concatenate([cascade.volume for cascade in Qbi_pass[n]], axis=0)
                         concat_volume = SedimSys.matrix_compact(concat_volume)

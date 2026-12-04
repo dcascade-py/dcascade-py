@@ -85,7 +85,7 @@ deposit = reach_data.deposit * reach_data.length
 Qbi_dep_in = np.zeros((reach_data.n_reaches, 1, n_classes))
 for n in range(reach_data.n_reaches):
     Qbi_dep_in[n] = deposit[n] * Fi_r[n,:]
-    
+
 # Define the initial active layer depth per each reach [m]
 reach_data.al_depth = np.repeat(al_depth, reach_data.n_reaches)
 

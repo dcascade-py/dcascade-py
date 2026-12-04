@@ -248,10 +248,10 @@ if 'force_pass_external_inputs' in globals():
 
 if 'dam_trap_efficiency' in globals():
     kwargs['dam_trap_efficiency'] = globals().get('dam_trap_efficiency')
-    
+
 if 't_track' in globals():
     kwargs['t_track'] = globals().get('t_track')
-    
+
 
 
 ################ CALL MAIN ###############
