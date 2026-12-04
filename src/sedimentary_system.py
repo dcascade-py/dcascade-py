@@ -367,7 +367,7 @@ class SedimentarySystem:
                     reference_d = self.reach_data.D84[n]
                 # Multiply by two, + apply a minimum threshold
                 eros_max_t = np.maximum(2 * reference_d, 0.01)
-            elif isinstance(eros_max_depth_, (int, float)):
+            elif isinstance(eros_max_depth_, (int, float, np.integer, np.floating)):
                 # Apply the input eros depth
                 eros_max_t = eros_max_depth_ 
             else:
@@ -412,7 +412,7 @@ class SedimentarySystem:
                     reference_d = self.reach_data.D84[n]
                 # Multiply by two, + apply a minimum threshold
                 al_depth_t = np.maximum(2 * reference_d, 0.01)
-            elif isinstance(al_depth_, (int, float)):
+            elif isinstance(al_depth_, (int, float, np.integer, np.floating)):
                 # Apply the input AL depth
                 al_depth_t = al_depth_
             else:

@@ -47,7 +47,7 @@ filename_q = path_q / name_q
 
 # User defined parameters:
 deposit_layer = 100000
-eros_max = 1
+eros_max = 1.0
 al_depth = '2D90' # if None, it is 2D90
 al_depth_method = 2
 timescale = 20
@@ -85,6 +85,11 @@ deposit = reach_data.deposit * reach_data.length
 Qbi_dep_in = np.zeros((reach_data.n_reaches, 1, n_classes))
 for n in range(reach_data.n_reaches):
     Qbi_dep_in[n] = deposit[n] * Fi_r[n,:]
+    
+# Define the initial active layer depth per each reach [m]
+reach_data.al_depth = np.repeat(al_depth, reach_data.n_reaches)
+
+
 
 
 def test_v2_Vjosa_Engelund_BMF():
@@ -98,7 +103,7 @@ def test_v2_Vjosa_Engelund_BMF():
 
     # Run definition
     data_output, extended_output = DCASCADE_main(reach_data, Network, Q, psi, timescale, ts_length,
-                                                 al_depth, indx_tr_cap, indx_tr_partition, Qbi_dep_in,
+                                                 indx_tr_cap, indx_tr_partition, Qbi_dep_in,
                                                  al_depth_method = al_depth_method,
                                                  eros_max = eros_max)
 
@@ -135,7 +140,7 @@ def test_v2_Vjosa_Wilcock():
 
     # Run definition
     data_output, extended_output = DCASCADE_main(reach_data, Network, Q, psi, timescale, ts_length,
-                                                 al_depth, indx_tr_cap, indx_tr_partition, Qbi_dep_in,
+                                                 indx_tr_cap, indx_tr_partition, Qbi_dep_in,
                                                  al_depth_method = al_depth_method,
                                                  eros_max = eros_max)
 
@@ -173,7 +178,7 @@ def test_v2_Vjosa_Ackers_and_White_Molinas():
 
     # Run definition
     data_output, extended_output = DCASCADE_main(reach_data, Network, Q, psi, timescale, ts_length,
-                                                 al_depth, indx_tr_cap, indx_tr_partition, Qbi_dep_in,
+                                                 indx_tr_cap, indx_tr_partition, Qbi_dep_in,
                                                  al_depth_method = al_depth_method,
                                                  eros_max = eros_max)
 
