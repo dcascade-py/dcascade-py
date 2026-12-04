@@ -167,6 +167,9 @@ reach_data = ReachData(reach_data_df)
 # Define the initial deposit layer per each reach in [m3/m]
 reach_data.deposit = np.repeat(deposit_layer, reach_data.n_reaches)
 
+# Define the initial active layer depth per each reach [m]
+reach_data.al_depth = np.repeat(al_depth, reach_data.n_reaches)
+
 # Read/define the water discharge
 Q = extract_Q(filename_q)
 
@@ -252,7 +255,7 @@ if 't_track' in globals():
 
 
 ################ CALL MAIN ###############
-data_output, extended_output = DCASCADE_main(reach_data, network, Q, psi, timescale, ts_length, al_depth,
+data_output, extended_output = DCASCADE_main(reach_data, network, Q, psi, timescale, ts_length,
                                              indx_tr_cap, indx_tr_partition, Qbi_dep_in,
                                              **kwargs)
 
